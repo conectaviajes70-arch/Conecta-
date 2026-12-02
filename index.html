@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Conecta" />
+  <meta name="description" content="Conecta — Plataforma de movilidad inteligente. Reserva, conduce y viaja con seguridad." />
+  <title>Conecta — Movilidad Inteligente</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Sora', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            accent: 'var(--accent)',
+            'accent-2': 'var(--accent-2)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Mapbox GL JS v3 -->
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css" rel="stylesheet" />
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.js"></script>
+
+  <!-- QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+  <!-- Aurora Background -->
+  <div class="aurora" aria-hidden="true"></div>
+
+  <!-- App Root -->
+  <div id="app" class="relative min-h-screen flex flex-col">
+    <!-- Header global (se rellena por rol) -->
+    <header id="global-header" class="header-row sticky top-0 z-50 px-4 flex items-center justify-between gap-3">
+      <!-- Se inyecta dinámicamente -->
+    </header>
+
+    <!-- Main content -->
+    <main id="main-content" class="flex-1 w-full max-w-lg mx-auto px-4 pb-8 pt-2">
+      <!-- Se inyecta dinámicamente según rol -->
+    </main>
+  </div>
+
+  <!-- Modal Términos y Condiciones -->
+  <div id="tyc-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="glass max-w-lg w-full max-h-[85vh] overflow-hidden flex flex-col rounded-3xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[var(--line)]">
+        <h2 class="font-display text-lg font-bold">Términos y Condiciones</h2>
+        <button id="tyc-close" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10 transition" aria-label="Cerrar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="overflow-y-auto px-5 py-4 text-sm leading-relaxed text-[var(--muted)] space-y-3" id="tyc-content">
+        <p><strong class="text-[var(--text)]">1. Aceptación.</strong> Al registrarte y usar Conecta aceptas estos Términos y Condiciones, la Política de Privacidad y las normas de contacto durante el viaje.</p>
+        <p><strong class="text-[var(--text)]">2. Servicio.</strong> Conecta es una plataforma tecnológica que conecta pasajeros con conductores independientes. No es una empresa de transporte.</p>
+        <p><strong class="text-[var(--text)]">3. Conductores.</strong> Los conductores deben contar con documentación vigente, membresía activa y validación aprobada. El estado “En línea” controla la disponibilidad de la unidad.</p>
+        <p><strong class="text-[var(--text)]">4. Comunicación durante el viaje.</strong> Una vez aceptada la reserva, pasajero y conductor pueden comunicarse directamente por teléfono exclusivamente para coordinar el viaje activo. Esta comunicación cesa al finalizar o cancelar el viaje.</p>
+        <p><strong class="text-[var(--text)]">5. Tarifas.</strong> El precio se calcula según distancia real, tiempo estimado y cargos configurados. Puede incluir paradas intermedias.</p>
+        <p><strong class="text-[var(--text)]">6. Privacidad.</strong> Los datos personales se usan únicamente para operar el servicio. No se comparten con terceros ajenos al viaje.</p>
+        <p><strong class="text-[var(--text)]">7. Cancelaciones.</strong> Ambas partes pueden cancelar. El abuso de cancelaciones puede generar restricciones.</p>
+        <p><strong class="text-[var(--text)]">8. Responsabilidad.</strong> Cada conductor es responsable de su unidad, licencia y seguro. Conecta facilita la conexión tecnológica.</p>
+        <p><strong class="text-[var(--text)]">9. Modificaciones.</strong> Nos reservamos el derecho de actualizar estos términos. El uso continuado implica aceptación.</p>
+        <p class="text-xs opacity-70">Última actualización: Diciembre 2025 · Conecta CDMX / Estado de México</p>
+      </div>
+      <div class="px-5 py-4 border-t border-[var(--line)]">
+        <button id="tyc-accept-btn" class="neon-btn w-full py-3 rounded-2xl font-semibold text-sm">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] flex flex-col gap-2 pointer-events-none w-full max-w-sm px-4"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
