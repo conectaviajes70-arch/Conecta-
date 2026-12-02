@@ -5,7 +5,7 @@
 export const CONFIG = {
   // ⚠️ Reemplaza con la URL de tu Google Apps Script desplegado como Web App
   // Ejemplo: 'https://script.google.com/macros/s/AKfycb.../exec'
-  API_URL: 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec',
+  API_URL: 'https://script.google.com/macros/s/AKfycby4CvQYwBFTFfITK5eKoYSVWze9szehTCZ9CMQuSVoA3t-H4oFuV39GH2E20uk7FeDX/exec',
 
   // Token público de Mapbox (reemplaza con el tuyo)
   // Obtén uno gratuito en https://account.mapbox.com/
