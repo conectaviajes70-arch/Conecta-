@@ -9,7 +9,7 @@ export const CONFIG = {
 
   // Token público de Mapbox (reemplaza con el tuyo)
   // Obtén uno gratuito en https://account.mapbox.com/
-  MAPBOX_TOKEN: 'TOKEN_MAPBOX',
+  MAPBOX_TOKEN: 'pk.eyJ1IjoiMzkxODM2IiwiYSI6ImNtbXl4dWZoNzAyamwycm9pZHBoYjNpNzEifQ.ryQd-8yPv1gX6BkNsToW_A',
 
   // Bounding Box CDMX + Estado de México
   // [minLon, minLat, maxLon, maxLat]
