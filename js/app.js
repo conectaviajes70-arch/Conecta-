@@ -91,9 +91,8 @@ function showRoleSelector() {
   main.innerHTML = `
     <div class="flex flex-col items-center justify-center min-h-[70vh] space-y-8 px-2">
       <div class="text-center space-y-2">
-        <div class="w-20 h-20 mx-auto rounded-3xl flex items-center justify-center mb-4" style="background:linear-gradient(135deg,var(--accent-2),var(--accent)); box-shadow:0 0 40px rgba(0,212,255,0.3)">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        </div>
+      <img src="./icons/icon-512.png" alt="Conecta" class="w-20 h-20 mx-auto rounded-3xl object-cover mb-4" style="box-shadow:0 0 40px rgba(0,212,255,0.3)">
+
         <h1 class="font-display text-3xl font-extrabold tracking-tight">Conecta</h1>
         <p class="text-sm text-[var(--muted)]">Movilidad inteligente · CDMX & Edomex</p>
       </div>
