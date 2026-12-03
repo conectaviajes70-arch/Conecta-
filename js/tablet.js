@@ -36,9 +36,7 @@ function renderHeader() {
   header.innerHTML = `
     <div class="flex items-center gap-3 min-w-0">
       <div id="kiosk-logo" class="flex items-center gap-2 cursor-default no-select" title="Mantén 3s para menú">
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,var(--accent-2),var(--accent))">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        </div>
+       <img src="./icons/icon-192.png" alt="Conecta" class="w-9 h-9 rounded-xl object-cover">
         <span class="font-display font-bold text-lg tracking-tight">Conecta</span>
       </div>
     </div>
