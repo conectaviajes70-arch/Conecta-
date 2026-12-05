@@ -158,6 +158,7 @@ function showAuth(preDriver) {
     selectedDriver = null;
   }
 }
+
 async function showMain() {
   const main = document.getElementById('main-content');
   main.innerHTML = [
@@ -356,6 +357,7 @@ function calcPrice(km, min, conParada) {
   const cargo = Number(tarifas.cargo_parada) || 15;
   return Math.round(base + km * pkm + min * pmin + (conParada ? cargo : 0));
 }
+
 async function solicitarViaje() {
   if (!originCoords || !destCoords || !routeInfo) {
     showToast('Completa origen y destino para continuar', 'error');
