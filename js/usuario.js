@@ -146,6 +146,39 @@ function showAuth(preDriver) {
       '  <button type="submit" class="neon-btn w-full py-3.5 rounded-2xl text-sm">Crear cuenta</button>',
       '</form>'
     ].join('\n');
+
+    document.getElementById('reg-tyc-link')?.addEventListener('click', openTycModal);
+
+    document.getElementById('reg-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await crearUsuario({
+          nombre: document.getElementById('reg-nombre').value.trim(),
+          telefono: document.getElementById('reg-tel').value.trim(),
+          correo: document.getElementById('reg-correo').value.trim(),
+          password: document.getElementById('reg-pass').value
+        });
+        currentUser = res.usuario || res;
+        localStorage.setItem('conecta_user', JSON.stringify(currentUser));
+        showToast('Cuenta creada', 'success');
+        renderHeader();
+        await loadTarifas();
+        if (preDriver) await selectDriver(preDriver);
+        await showMain();
+        startPolling();
+      } catch (err) {
+        showToast(err.message || 'Error al registrarse', 'error');
+      }
+    });
+  };
+
+  document.getElementById('tab-login')?.addEventListener('click', showLogin);
+  document.getElementById('tab-register')?.addEventListener('click', showRegister);
+  showLogin();
+}
+
+async function selectDriver(driverId) {
+  try {
     const cleanId = String(driverId).trim().toUpperCase();
     const data = await getConductor(cleanId);
     selectedDriver = data.conductor || data;
@@ -157,6 +190,13 @@ function showAuth(preDriver) {
   } catch {
     selectedDriver = null;
   }
+}
+
+async function loadTarifas() {
+  try {
+    const data = await getTarifas();
+    tarifas = data.tarifas || data || tarifas;
+  } catch (_) {}
 }
 
 async function showMain() {
@@ -531,6 +571,4 @@ function esc(str) {
 export function destroyUsuario() {
   stopPolling();
 }
-
-
 
