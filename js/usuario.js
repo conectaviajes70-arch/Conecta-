@@ -158,6 +158,7 @@ function showAuth(preDriver) {
     selectedDriver = null;
   }
 }
+
 async function showMain() {
   const main = document.getElementById('main-content');
   main.innerHTML = [
