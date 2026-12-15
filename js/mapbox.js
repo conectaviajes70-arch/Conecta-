@@ -17,41 +17,36 @@ const PROXIMITY_STR = CONFIG.PROXIMITY.join(',');
 export async function geocode(query) {
   if (!query || query.trim().length < 3) return [];
 
-  const url = new URL('https://mapbox.com');
-  url.searchParams.set('q', query.trim());
+  const url = new URL(`https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(query)}.json`);
   url.searchParams.set('access_token', CONFIG.MAPBOX_TOKEN);
   url.searchParams.set('country', 'mx');
   url.searchParams.set('bbox', BBOX_STR);
   url.searchParams.set('proximity', PROXIMITY_STR);
   url.searchParams.set('language', 'es');
-  url.searchParams.set('limit', '8');
-  url.searchParams.set('types', 'poi,address,street,place,locality,neighborhood');
+  url.searchParams.set('limit', '6');
+  url.searchParams.set('types', 'address,poi,place,locality,neighborhood');
 
   try {
     const res = await fetch(url.toString());
     if (!res.ok) return [];
     const data = await res.json();
-    return (data.features || []).map((f) => {
-      const p = f.properties || {};
-      const title = p.name || '';
-      const addr = p.full_address || p.place_formatted || '';
-      const label = title && addr && !addr.startsWith(title)
-        ? `${title} — ${addr}`
-        : (addr || title);
-      return {
-        place_name: label,
-        center: f.geometry?.coordinates // [lon, lat]
-      };
-    }).filter((item) => Array.isArray(item.center));
+    return (data.features || []).map((f) => ({
+      place_name: f.place_name,
+      center: f.center // [lon, lat]
+    }));
   } catch {
     return [];
   }
 }
 
+/**
+ * Reverse geocoding a partir de coordenadas.
+ * @param {number} lon
+ * @param {number} lat
+ * @returns {Promise<string>}
+ */
 export async function reverseGeocode(lon, lat) {
-  const url = new URL('https://mapbox.com');
-  url.searchParams.set('longitude', String(lon));
-  url.searchParams.set('latitude', String(lat));
+  const url = new URL(`https://api.mapbox.com/geocoding/v5/mapbox.places/lon,{lat}.json`);
   url.searchParams.set('access_token', CONFIG.MAPBOX_TOKEN);
   url.searchParams.set('language', 'es');
   url.searchParams.set('limit', '1');
@@ -60,12 +55,12 @@ export async function reverseGeocode(lon, lat) {
     const res = await fetch(url.toString());
     if (!res.ok) return '';
     const data = await res.json();
-    const p = data.features?.[0]?.properties || {};
-    return p.full_address || p.name || '';
+    return data.features?.[0]?.place_name || '';
   } catch {
     return '';
   }
 }
+
 /**
  * Calcula ruta con Directions API (driving).
  * Soporta parada intermedia.
@@ -79,12 +74,11 @@ export async function getRoute(origin, destination, waypoint = null) {
   if (waypoint) coords.push(waypoint);
   coords.push(destination);
 
- const coordStr = coords.map((c) => c.join(',')).join(';');
-  const url = new URL(`https://mapbox.com{coordStr}`);
+  const coordStr = coords.map((c) => c.join(',')).join(';');
+  const url = new URL(`https://api.mapbox.com/directions/v5/mapbox/driving/${coordStr}`);
   url.searchParams.set('access_token', CONFIG.MAPBOX_TOKEN);
   url.searchParams.set('geometries', 'geojson');
   url.searchParams.set('overview', 'full');
-  url.searchParams.set('depart_at', new Date().toISOString().slice(0, 16));
   url.searchParams.set('language', 'es');
 
   const res = await fetch(url.toString());
@@ -231,7 +225,7 @@ export function setupAutocomplete(input, listEl, onSelect) {
         listEl.innerHTML = '<div class="suggest-item text-[var(--muted)]">Sin resultados</div>';
       } else {
         listEl.innerHTML = items
-          .map((it, i) => `<div class="suggest-item" data-idx="${i}">${it.place_name}</div>`)
+          .map((it, i) => `<div class="suggest-item" data-idx="i">{it.place_name}</div>`)
           .join('');
       }
       listEl.classList.remove('hidden');
