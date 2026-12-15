@@ -390,10 +390,8 @@ function showReposo(driver) {
 
   overlay.innerHTML = `
     <div class="scan-line"></div>
-    <div class="reposo-logo mb-8">
-      <div class="w-24 h-24 rounded-3xl flex items-center justify-center mx-auto" style="background:linear-gradient(135deg,var(--accent-2),var(--accent)); box-shadow:0 0 60px rgba(0,212,255,0.35)">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-      </div>
+   <div class="reposo-logo mb-8">
+      <img src="./icons/icon-512.png" alt="Conecta" class="w-24 h-24 rounded-3xl object-cover mx-auto" style="box-shadow:0 0 60px rgba(0,212,255,0.35)" />
     </div>
     <div class="font-display text-5xl font-bold tabular-nums mb-4" id="reposo-clock"></div>
     <div class="text-center max-w-sm px-6 space-y-2">
