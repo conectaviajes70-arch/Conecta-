@@ -11,6 +11,34 @@ let currentDriver = null;
 let linkedDriverId = null;
 let qrInstance = null;
 let clockTimer = null;
+let wakeLock = null;
+let shouldKeepAwake = false;
+
+async function enableWakeLock() {
+  shouldKeepAwake = true;
+  if (!('wakeLock' in navigator) || wakeLock) return;
+  try {
+    wakeLock = await navigator.wakeLock.request('screen');
+    wakeLock.addEventListener('release', () => {
+      wakeLock = null;
+    });
+  } catch (_) {}
+}
+
+async function disableWakeLock() {
+  shouldKeepAwake = false;
+  if (wakeLock) {
+    try { await wakeLock.release(); } catch (_) {}
+    wakeLock = null;
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && shouldKeepAwake) {
+    enableWakeLock();
+  }
+});
+
 
 /**
  * Inicializa la vista Tablet.
@@ -167,8 +195,10 @@ async function refreshDriver() {
     const activo = currentDriver.membresia === 'ACTIVO';
 
     if (isOnline && aprobado && activo) {
+      enableWakeLock();
       await showOnlineUI(currentDriver);
     } else {
+      disableWakeLock();
       showReposo(currentDriver);
     }
   } catch (err) {
@@ -436,6 +466,7 @@ function esc(str) {
 }
 
 export function destroyTablet() {
+  disableWakeLock();
   stopPolling();
   clearInterval(clockTimer);
   document.getElementById('reposo-overlay')?.remove();
