@@ -6,7 +6,7 @@ import { CONFIG } from './config.js';
 
 mapboxgl.accessToken = CONFIG.MAPBOX_TOKEN;
 
-const MAPBOX_HOST = 'https://' + 'https://mapbox.com';
+const MAPBOX_HOST = ['https://', 'api.', 'mapbox', '.com'].join('');
 const BBOX_STR = CONFIG.BBOX.join(',');
 const PROXIMITY_STR = CONFIG.PROXIMITY.join(',');
 
