@@ -35,10 +35,8 @@ export async function initConductor() {
 function renderHeader() {
   const header = document.getElementById('global-header');
   header.innerHTML = `
-    <div class="flex items-center gap-2 min-w-0">
-      <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,var(--accent-2),var(--accent))">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-      </div>
+   <div class="flex items-center gap-2 min-w-0">
+      <img src="./icons/icon-192.png" alt="Conecta" class="w-8 h-8 rounded-lg object-cover flex-shrink-0" />
       <span class="font-display font-bold text-base">Conecta</span>
       <span class="text-xs text-[var(--muted)] ml-1">Conductor</span>
     </div>
