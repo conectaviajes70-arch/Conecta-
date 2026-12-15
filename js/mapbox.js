@@ -6,6 +6,7 @@ import { CONFIG } from './config.js';
 
 mapboxgl.accessToken = CONFIG.MAPBOX_TOKEN;
 
+const MAPBOX_HOST = 'https://' + 'https://mapbox.com';
 const BBOX_STR = CONFIG.BBOX.join(',');
 const PROXIMITY_STR = CONFIG.PROXIMITY.join(',');
 
@@ -17,7 +18,7 @@ const PROXIMITY_STR = CONFIG.PROXIMITY.join(',');
 export async function geocode(query) {
   if (!query || query.trim().length < 3) return [];
 
-  const url = new URL('https://mapbox.com');
+  const url = new URL(MAPBOX_HOST + '/search/searchbox/v1/forward');
   url.searchParams.set('q', query.trim());
   url.searchParams.set('access_token', CONFIG.MAPBOX_TOKEN);
   url.searchParams.set('country', 'mx');
@@ -38,7 +39,7 @@ export async function geocode(query) {
         const addr = p.full_address || p.place_formatted || '';
         const label =
           title && addr && !addr.startsWith(title)
-            ? `${title} — ${addr}`
+            ? title + ' — ' + addr
             : addr || title;
         return {
           place_name: label,
@@ -58,7 +59,7 @@ export async function geocode(query) {
  * @returns {Promise<string>}
  */
 export async function reverseGeocode(lon, lat) {
-  const url = new URL('https://mapbox.com');
+  const url = new URL(MAPBOX_HOST + '/search/searchbox/v1/reverse');
   url.searchParams.set('longitude', String(lon));
   url.searchParams.set('latitude', String(lat));
   url.searchParams.set('access_token', CONFIG.MAPBOX_TOKEN);
@@ -90,9 +91,7 @@ export async function getRoute(origin, destination, waypoint = null) {
   coords.push(destination);
 
   const coordStr = coords.map((c) => c.join(',')).join(';');
-  const url = new URL(
-    `https://mapbox.com{coordStr}`
-  );
+  const url = new URL(MAPBOX_HOST + '/directions/v5/mapbox/driving-traffic/' + coordStr);
   url.searchParams.set('access_token', CONFIG.MAPBOX_TOKEN);
   url.searchParams.set('geometries', 'geojson');
   url.searchParams.set('overview', 'full');
@@ -179,15 +178,89 @@ export function renderMiniMap(containerId, routeData, markers = {}) {
     const addMarker = (coords, color, label) => {
       if (!coords) return;
       const markerEl = document.createElement('div');
-      markerEl.style.cssText = `
-        width: 28px; height: 28px; border-radius: 50%;
-        background: ${color}; border: 3px solid #fff;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.35);
-        display: flex; align-items: center; justify-content: center;
-        font-size: 11px; font-weight: 700; color: #fff;
-      `;
+      markerEl.style.cssText =
+        'width: 28px; height: 28px; border-radius: 50%;' +
+        'background: ' + color + '; border: 3px solid #fff;' +
+        'box-shadow: 0 2px 8px rgba(0,0,0,0.35);' +
+        'display: flex; align-items: center; justify-content: center;' +
+        'font-size: 11px; font-weight: 700; color: #fff;';
       markerEl.textContent = label;
       new mapboxgl.Marker({ element: markerEl }).setLngLat(coords).addTo(map);
+    };
+
+    addMarker(markers.origin, '#00e5a0', 'A');
+    if (markers.waypoint) addMarker(markers.waypoint, '#fbbf24', 'P');
+    addMarker(markers.destination, '#ff4d6d', 'B');
+  });
+
+  return map;
+}
+
+/**
+ * Obtiene la ubicación actual del usuario (GPS).
+ * @returns {Promise<{lon: number, lat: number}>}
+ */
+export function getCurrentPosition() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error('Geolocalización no disponible'));
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({ lon: pos.coords.longitude, lat: pos.coords.latitude }),
+      (err) => reject(err),
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
+    );
+  });
+}
+
+/**
+ * Configura autocompletado en un input.
+ * @param {HTMLInputElement} input
+ * @param {HTMLElement} listEl
+ * @param {(item: {place_name: string, center: number[]}) => void} onSelect
+ */
+export function setupAutocomplete(input, listEl, onSelect) {
+  let timer = null;
+  let items = [];
+
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    const q = input.value.trim();
+    if (q.length < 3) {
+      listEl.innerHTML = '';
+      listEl.classList.add('hidden');
+      return;
+    }
+    timer = setTimeout(async () => {
+      items = await geocode(q);
+      if (!items.length) {
+        listEl.innerHTML =
+          '<div class="suggest-item text-[var(--muted)]">Sin resultados</div>';
+      } else {
+        listEl.innerHTML = items
+          .map(
+            (it, i) =>
+              '<div class="suggest-item" data-idx="' + i + '">' + it.place_name + '</div>'
+          )
+          .join('');
+      }
+      listEl.classList.remove('hidden');
+    }, 280);
+  });
+
+  listEl.addEventListener('click', (e) => {
+    const item = e.target.closest('.suggest-item');
+    if (!item || item.dataset.idx === undefined) return;
+    const sel = items[Number(item.dataset.idx)];
+    if (sel) {
+      input.value = sel.place_name;
+      listEl.innerHTML = '';
+      listEl.classList.add('hidden');
+      onSelect(sel);
+    }
+  });
+
   document.addEventListener('click', (e) => {
     if (!input.contains(e.target) && !listEl.contains(e.target)) {
       listEl.classList.add('hidden');
