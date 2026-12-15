@@ -3,7 +3,7 @@
    Caché offline + notificaciones push / message / notificationclick
    ============================================================ */
 
-const CACHE_NAME = 'conecta-v1.9.1';
+const CACHE_NAME = 'conecta-v1.9.2';
 const ASSETS = [
   './',
   './index.html',
