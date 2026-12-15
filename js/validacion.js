@@ -2,16 +2,29 @@
    CONECTA — Panel de validación de documentos de conductores
    ============================================================ */
 
+import { CONFIG } from './config.js';
 import { apiGet, actualizarValidacion } from './api.js';
 import { showToast } from './app.js';
 
 let conductores = [];
 
 export async function initValidacion() {
+  if (!sessionStorage.getItem('conecta_admin_ok')) {
+    const adminPin = CONFIG.KIOSK_PIN || '2468';
+    const pin = prompt('🔒 Acceso exclusivo Administrador. Ingresa el PIN:');
+    if (pin !== adminPin) {
+      alert('⛔ Acceso denegado.');
+      window.location.href = './';
+      return;
+    }
+    sessionStorage.setItem('conecta_admin_ok', '1');
+  }
+
   renderHeader();
   renderBody();
   await loadConductores();
 }
+
 
 function renderHeader() {
   const header = document.getElementById('global-header');
