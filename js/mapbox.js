@@ -95,7 +95,6 @@ export async function getRoute(origin, destination, waypoint = null) {
   url.searchParams.set('access_token', CONFIG.MAPBOX_TOKEN);
   url.searchParams.set('geometries', 'geojson');
   url.searchParams.set('overview', 'full');
-  url.searchParams.set('depart_at', new Date().toISOString().slice(0, 16));
   url.searchParams.set('language', 'es');
 
   const res = await fetch(url.toString());
