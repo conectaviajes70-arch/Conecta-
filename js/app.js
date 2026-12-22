@@ -121,7 +121,15 @@ function showRoleSelector() {
     '        <div class="text-xs text-[var(--muted)]">Modo kiosco · QR y bienvenida</div>',
     '      </div>',
     '    </a>',
-    '    <div class="glass p-5 rounded-3xl space-y-2 mt-2">',
+    '    <div class="grid grid-cols-2 gap-2.5 pt-1">',
+    '      <a href="./terminos.html" class="glass-2 border border-[var(--line)] py-3 px-3 rounded-2xl text-xs font-semibold text-[var(--accent)] hover:bg-white/5 transition-colors text-center no-underline">',
+    '        Términos y Condiciones',
+    '      </a>',
+    '      <a href="./privacidad.html" class="glass-2 border border-[var(--line)] py-3 px-3 rounded-2xl text-xs font-semibold text-[var(--accent)] hover:bg-white/5 transition-colors text-center no-underline">',
+    '        Aviso de Privacidad',
+    '      </a>',
+    '    </div>',
+    '    <div class="glass p-5 rounded-3xl space-y-2">',
     '      <h2 class="font-display font-bold text-base text-[var(--text)]">¿Quiénes somos?</h2>',
     '      <p class="text-xs text-[var(--muted)] leading-relaxed">',
     '        Conecta une a conductores y pasajeros de forma simple: el pasajero escanea el código QR de la tablet del vehículo, pide su viaje y el conductor lo recibe al instante. Si el conductor no está disponible, tu solicitud pasa automáticamente a otros conductores en línea.',
@@ -132,6 +140,7 @@ function showRoleSelector() {
     '</div>'
   ].join('\n');
 }
+
 
 
 /* ---------- Bootstrap ---------- */
