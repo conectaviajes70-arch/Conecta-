@@ -87,7 +87,7 @@ function showRoleSelector() {
 
   const main = document.getElementById('main-content');
   main.innerHTML = [
-    '<div class="flex flex-col items-center justify-center min-h-[70vh] space-y-8 px-2">',
+    '<div class="flex flex-col items-center justify-center min-h-[70vh] space-y-6 px-2 py-4">',
     '  <div class="text-center space-y-2">',
     '    <img src="./icons/icon-512.png" alt="Conecta" class="w-20 h-20 mx-auto rounded-3xl object-cover mb-4" style="box-shadow:0 0 40px rgba(0,212,255,0.3)">',
     '    <h1 class="font-display text-3xl font-extrabold tracking-tight">Conecta</h1>',
@@ -121,8 +121,14 @@ function showRoleSelector() {
     '        <div class="text-xs text-[var(--muted)]">Modo kiosco · QR y bienvenida</div>',
     '      </div>',
     '    </a>',
+    '    <div class="glass p-5 rounded-3xl space-y-2 mt-2">',
+    '      <h2 class="font-display font-bold text-base text-[var(--text)]">¿Quiénes somos?</h2>',
+    '      <p class="text-xs text-[var(--muted)] leading-relaxed">',
+    '        Conecta une a conductores y pasajeros de forma simple: el pasajero escanea el código QR de la tablet del vehículo, pide su viaje y el conductor lo recibe al instante. Si el conductor no está disponible, tu solicitud pasa automáticamente a otros conductores en línea.',
+    '      </p>',
+    '    </div>',
     '  </div>',
-    '  <p class="text-[10px] text-[var(--muted)] text-center opacity-60">Conecta v1.0 · PWA</p>',
+    '  <p class="text-[10px] text-[var(--muted)] text-center opacity-60">Conecta v1.1 · PWA</p>',
     '</div>'
   ].join('\n');
 }
